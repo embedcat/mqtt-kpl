@@ -19,7 +19,7 @@ formatter = logging.Formatter("%(name)s %(asctime)s %(levelname)s %(message)s")
 fh.setFormatter(formatter)
 ch.setFormatter(formatter)
 logger.addHandler(fh)
-logger.addHandler(ch)
+# logger.addHandler(ch)
 
 
 client = mqtt_client.Client()
@@ -28,12 +28,14 @@ client = mqtt_client.Client()
 def write_logline(filename: str, text: str) -> None:
     with open(filename, "a") as logfile:
         now = datetime.strftime(datetime.now(), "%d-%m-%Y %H:%M:%S")
-        log_text = f"[{now}] {text}\n"
+        log_text = f"[{now}] {text}"
         writed = logfile.write(log_text)
 
 
 def _store_message(message: mqtt_client.MQTTMessage):
-    modem_id = str(message.topic.split("/")[0] if "/" in message.topic else message.topic)
+    modem_id = str(message.topic.split("/")[1] if "/" in message.topic else message.topic)
+    if "log" in message.topic:
+        write_logline(f"{EVENTS_PATH}/gumball.log", f"{str(message.topic)}: {message.payload.decode('utf-8')}")
     write_logline(f"{EVENTS_PATH}/{modem_id}.log", f"{str(message.topic)}: {message.payload.decode('utf-8')}")
 
 
