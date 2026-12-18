@@ -1,6 +1,8 @@
 [Unit]
 # Human readable name of the unit
 Description=MQTT client for KPL
+Wants=mosquitto.service
+After=mosquitto.service
 
 [Service]
 WorkingDirectory=/root/mqtt-kpl
@@ -16,4 +18,4 @@ Restart=on-failure
 [Install]
 # Tell systemd to automatically start this service when the system boots
 # (assuming the service is enabled)
-WantedBy=default.target
+WantedBy=multi-user.target
