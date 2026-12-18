@@ -5,7 +5,7 @@ import random
 import paho.mqtt.client as mqtt_client
 from datetime import datetime
 
-MQTT_BROKER_IP = "176.57.218.132"
+MQTT_BROKER_IP = "127.0.0.1"
 MQTT_BROKER_PORT = 1883
 EVENTS_PATH = "events"
 LOGGING_FILE = "log_mqtt_client.log"
